@@ -23,6 +23,14 @@ Every add-on in this repository has its own version and uses
 - Changes not yet released are collected under `[Unreleased]`. Entries name the add-on.
 
 ## [Unreleased]
+### Added
+- `service.downloadtolocal` 0.1.0 (new, not released yet): downloads movies, episodes, seasons
+  and shows from the NAS to a folder on the device from the context menu (submenu
+  *DownloadToLocal*). Playback uses the local copy instead of the network file (also when the NAS
+  cannot be reached) and writes the watch state to the library item. Local copies get a LOCAL
+  badge on their poster or thumbnail (Pillow if available, else built-in PNG/JPEG decoders).
+  Watch folders on the NAS are checked regularly and new files are downloaded automatically.
+
 ### Fixed
 - `service.watchsync` 0.3.1 to 0.3.3 (test builds): a device could not take over the state of files that another
   device plays from a location it cannot translate (e.g. a tablet's local `/storage/...` path seen by

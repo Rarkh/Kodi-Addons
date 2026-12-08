@@ -9,6 +9,7 @@ addons/                  source code, one folder per add-on
   repository.rarkh.test/ repository add-on of the test channel (test devices only)
   plugin.program.artlibcleanup/
   service.watchsync/
+  service.downloadtolocal/
 repo/                    generated and checked in: addons.xml, addons.xml.md5, zips/
 repo-test/               same for the test channel (only on the branch "dev")
 tools/build_repo.py      builds ZIPs, addons.xml and the checksum

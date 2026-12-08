@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.downloadtolocal" name="DownloadToLocal" version="0.1.0" provider-name="Rarkh">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.pil" optional="true"/>
+    </requires>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="kodi.context.item">
+        <menu id="kodi.core.main">
+            <menu>
+                <label>30100</label>
+                <item library="context_download.py">
+                    <label>30101</label>
+                    <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | [!ListItem.IsFolder + [String.StartsWith(ListItem.FileNameAndPath,smb://) | String.StartsWith(ListItem.FileNameAndPath,nfs://)]]</visible>
+                </item>
+                <item library="context_remove.py">
+                    <label>30102</label>
+                    <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | [!ListItem.IsFolder + [String.StartsWith(ListItem.FileNameAndPath,smb://) | String.StartsWith(ListItem.FileNameAndPath,nfs://)]]</visible>
+                </item>
+                <item library="context_watch.py">
+                    <label>30103</label>
+                    <visible>String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)</visible>
+                </item>
+            </menu>
+        </menu>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="de_DE">Lädt Filme und Serien vom NAS auf das Gerät</summary>
+        <summary lang="en_GB">Downloads movies and shows from the NAS to the device</summary>
+        <description lang="de_DE">DownloadToLocal lädt Filme, Folgen, Staffeln und ganze Serien aus der Bibliothek über das Kontextmenü (langes Drücken) in einen Ordner auf diesem Gerät. Beim Abspielen wird automatisch die lokale Kopie genommen, auch wenn das NAS nicht erreichbar ist; der Wiedergabestatus landet in der Bibliothek. Lokale Kopien bekommen ein LOCAL-Badge am Vorschaubild. Überwachte Ordner auf dem NAS werden regelmäßig geprüft, neue Dateien dort werden automatisch heruntergeladen.</description>
+        <description lang="en_GB">DownloadToLocal downloads movies, episodes, seasons and whole shows from the library to a folder on this device, from the context menu (long press). Playback automatically uses the local copy, also when the NAS cannot be reached; the watch status goes to the library. Local copies get a LOCAL badge on their thumbnail. Watch folders on the NAS are checked regularly and new files there are downloaded automatically.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+    </extension>
+</addon>

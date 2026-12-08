@@ -1,0 +1,168 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr "Allgemein"
+
+msgctxt "#30001"
+msgid "Download folder"
+msgstr "Download-Ordner"
+
+msgctxt "#30002"
+msgid "Manage watch folders"
+msgstr "Überwachte Ordner verwalten"
+
+msgctxt "#30003"
+msgid "Check watch folders every (minutes)"
+msgstr "Überwachte Ordner prüfen alle (Minuten)"
+
+msgctxt "#30004"
+msgid "Play the local copy instead of the network file"
+msgstr "Lokale Kopie statt Netzwerkdatei abspielen"
+
+msgctxt "#30005"
+msgid "Mark local copies on the thumbnail"
+msgstr "Lokale Kopien am Vorschaubild markieren"
+
+msgctxt "#30006"
+msgid "Pause downloads while a video plays from the network"
+msgstr "Downloads pausieren, während ein Video vom Netzwerk läuft"
+
+msgctxt "#30007"
+msgid "Show download progress"
+msgstr "Download-Fortschritt anzeigen"
+
+msgctxt "#30008"
+msgid "Detailed log"
+msgstr "Ausführliches Protokoll"
+
+msgctxt "#30009"
+msgid "Watch folders"
+msgstr "Überwachte Ordner"
+
+msgctxt "#30010"
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgctxt "#30011"
+msgid "Status"
+msgstr "Status"
+
+msgctxt "#30012"
+msgid "Local copies"
+msgstr "Lokale Kopien"
+
+msgctxt "#30013"
+msgid "Check watch folders now"
+msgstr "Überwachte Ordner jetzt prüfen"
+
+msgctxt "#30014"
+msgid "Playback and display"
+msgstr "Wiedergabe und Anzeige"
+
+msgctxt "#30100"
+msgid "DownloadToLocal"
+msgstr "DownloadToLocal"
+
+msgctxt "#30101"
+msgid "Download"
+msgstr "Herunterladen"
+
+msgctxt "#30102"
+msgid "Delete local copy"
+msgstr "Lokale Kopie löschen"
+
+msgctxt "#30103"
+msgid "Download new episodes automatically"
+msgstr "Neue Folgen automatisch herunterladen"
+
+msgctxt "#30200"
+msgid "{0} file(s) added to the download queue"
+msgstr "{0} Datei(en) in die Download-Warteschlange gestellt"
+
+msgctxt "#30201"
+msgid "Nothing to download here"
+msgstr "Hier gibt es nichts herunterzuladen"
+
+msgctxt "#30202"
+msgid "Please choose a download folder on this device in the settings first."
+msgstr "Bitte zuerst in den Einstellungen einen Download-Ordner auf diesem Gerät wählen."
+
+msgctxt "#30203"
+msgid "Delete the local copy of {0} file(s)?"
+msgstr "Lokale Kopie von {0} Datei(en) löschen?"
+
+msgctxt "#30204"
+msgid "Local copies are being deleted"
+msgstr "Lokale Kopien werden gelöscht"
+
+msgctxt "#30205"
+msgid "Downloaded: {0}"
+msgstr "Heruntergeladen: {0}"
+
+msgctxt "#30206"
+msgid "Download failed: {0} ({1})"
+msgstr "Download fehlgeschlagen: {0} ({1})"
+
+msgctxt "#30207"
+msgid "{0} new file(s) in the watch folders"
+msgstr "{0} neue Datei(en) in überwachten Ordnern"
+
+msgctxt "#30208"
+msgid "Now watching: {0}"
+msgstr "Wird jetzt überwacht: {0}"
+
+msgctxt "#30209"
+msgid "Download the files that are already there now as well?"
+msgstr "Die bereits vorhandenen Dateien jetzt auch herunterladen?"
+
+msgctxt "#30210"
+msgid "Add folder ..."
+msgstr "Ordner hinzufügen …"
+
+msgctxt "#30211"
+msgid "Stop watching {0}?"
+msgstr "{0} nicht mehr überwachen?"
+
+msgctxt "#30212"
+msgid "Choose a folder on the network"
+msgstr "Ordner im Netzwerk wählen"
+
+msgctxt "#30213"
+msgid "There are no local copies yet."
+msgstr "Es gibt noch keine lokalen Kopien."
+
+msgctxt "#30214"
+msgid "Download folder: {0}\nFree space: {1}\nDownloading: {2}\nQueue: {3}\nLocal copies: {4} ({5})\nFailed: {6}\nWatch folders: {7}\nImages: {8}"
+msgstr "Download-Ordner: {0}\nFreier Platz: {1}\nLädt gerade: {2}\nWarteschlange: {3}\nLokale Kopien: {4} ({5})\nFehlgeschlagen: {6}\nÜberwachte Ordner: {7}\nBilder: {8}"
+
+msgctxt "#30215"
+msgid "nothing"
+msgstr "nichts"
+
+msgctxt "#30216"
+msgid "The watch folders are being checked"
+msgstr "Die überwachten Ordner werden geprüft"
+
+msgctxt "#30217"
+msgid "Resume from {0}"
+msgstr "Fortsetzen ab {0}"
+
+msgctxt "#30218"
+msgid "Play from the beginning"
+msgstr "Von Anfang an abspielen"
+
+msgctxt "#30219"
+msgid "not set or not on this device"
+msgstr "nicht gesetzt oder nicht auf diesem Gerät"
+
+msgctxt "#30220"
+msgid "This is the only copy, the file is not on the network: {0}"
+msgstr "Das ist die einzige Kopie, die Datei liegt nicht im Netzwerk: {0}"
+
+msgctxt "#30221"
+msgid "none"
+msgstr "keine"

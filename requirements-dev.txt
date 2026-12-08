@@ -4,3 +4,5 @@ pytest
 pytest-cov
 ruff
 pyright
+# Test-channel icons and the image tests of service.downloadtolocal
+Pillow

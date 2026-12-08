@@ -1,0 +1,168 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Download folder"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Manage watch folders"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Check watch folders every (minutes)"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Play the local copy instead of the network file"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Mark local copies on the thumbnail"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Pause downloads while a video plays from the network"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Show download progress"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Detailed log"
+msgstr ""
+
+msgctxt "#30009"
+msgid "Watch folders"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Advanced"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Status"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Local copies"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Check watch folders now"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Playback and display"
+msgstr ""
+
+msgctxt "#30100"
+msgid "DownloadToLocal"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Download"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Delete local copy"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Download new episodes automatically"
+msgstr ""
+
+msgctxt "#30200"
+msgid "{0} file(s) added to the download queue"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Nothing to download here"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Please choose a download folder on this device in the settings first."
+msgstr ""
+
+msgctxt "#30203"
+msgid "Delete the local copy of {0} file(s)?"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Local copies are being deleted"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Downloaded: {0}"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Download failed: {0} ({1})"
+msgstr ""
+
+msgctxt "#30207"
+msgid "{0} new file(s) in the watch folders"
+msgstr ""
+
+msgctxt "#30208"
+msgid "Now watching: {0}"
+msgstr ""
+
+msgctxt "#30209"
+msgid "Download the files that are already there now as well?"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Add folder ..."
+msgstr ""
+
+msgctxt "#30211"
+msgid "Stop watching {0}?"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Choose a folder on the network"
+msgstr ""
+
+msgctxt "#30213"
+msgid "There are no local copies yet."
+msgstr ""
+
+msgctxt "#30214"
+msgid "Download folder: {0}\nFree space: {1}\nDownloading: {2}\nQueue: {3}\nLocal copies: {4} ({5})\nFailed: {6}\nWatch folders: {7}\nImages: {8}"
+msgstr ""
+
+msgctxt "#30215"
+msgid "nothing"
+msgstr ""
+
+msgctxt "#30216"
+msgid "The watch folders are being checked"
+msgstr ""
+
+msgctxt "#30217"
+msgid "Resume from {0}"
+msgstr ""
+
+msgctxt "#30218"
+msgid "Play from the beginning"
+msgstr ""
+
+msgctxt "#30219"
+msgid "not set or not on this device"
+msgstr ""
+
+msgctxt "#30220"
+msgid "This is the only copy, the file is not on the network: {0}"
+msgstr ""
+
+msgctxt "#30221"
+msgid "none"
+msgstr ""
