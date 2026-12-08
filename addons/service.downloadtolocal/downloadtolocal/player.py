@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 import xbmc
+import xbmcgui
 
 from .library import Rpc, RpcError, get_playstate, set_playstate
 from .logger import DEBUG, WARNING, Log
@@ -22,6 +23,9 @@ from .store import Entry, Index
 WATCHED_RATIO = 0.9  # Kodi's default for "watched"
 IGNORE_START_S = 180.0  # Kodi's default: no resume point in the first minutes
 SEEK_MIN_S = 1.0
+STOP_WAIT_S = 5.0  # longest wait for the network file to stop
+STOP_STEP_S = 0.1
+RELEASE_S = 0.5  # Android needs a moment to free the video decoder after the stop
 
 
 @dataclass
@@ -195,6 +199,19 @@ class PlayerMonitor(xbmc.Player):
         assert self.redirector
         if self.isPlayingVideo():
             self.redirector.tick(self.getTime(), self.getTotalTime())
+
+    def switch_to(self, path: str, title: str, wait: Callable[[float], bool]) -> None:
+        """Play another file. The current one is stopped first and the decoder gets time to be
+        freed: on Android the new file plays without picture otherwise ("InstanceGuard locked").
+        wait(seconds) returns True when Kodi shuts down."""
+        self.stop()
+        for _ in range(round(STOP_WAIT_S / STOP_STEP_S)):
+            if not self.isPlaying():
+                break
+            if wait(STOP_STEP_S):
+                return
+        if not wait(RELEASE_S):
+            self.play(path, xbmcgui.ListItem(title, path=path))
 
     def playing_file(self) -> str:
         """The video file playing now, or ""."""

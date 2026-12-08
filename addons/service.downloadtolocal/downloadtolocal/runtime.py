@@ -10,7 +10,6 @@ from typing import Any, Callable
 
 import xbmc
 import xbmcaddon
-import xbmcgui
 import xbmcvfs
 
 from .config import Config, load_config
@@ -152,10 +151,11 @@ def load_pil() -> Any:
 def run_service() -> None:
     addon = xbmcaddon.Addon()
     player = PlayerMonitor()
+    monitor = ServiceMonitor()
     tr = make_tr(addon)
 
     def play(path: str, title: str) -> None:
-        player.play(path, xbmcgui.ListItem(title, path=path))
+        player.switch_to(path, title, monitor.waitForAbort)
 
     env = Env(
         addon=addon,
@@ -173,4 +173,4 @@ def run_service() -> None:
         ui=KodiUi(addon.getAddonInfo("name"), addon.getAddonInfo("icon")),
         copier=Copier(),
     )
-    Service(env, ServiceMonitor(), player).run()
+    Service(env, monitor, player).run()

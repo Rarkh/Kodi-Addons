@@ -188,6 +188,47 @@ class StubPlayer(PlayerMonitor):
         return self.video
 
 
+class SwitchingPlayer(StubPlayer):
+    def __init__(self, stops_after: int) -> None:
+        super().__init__("smb://nas/a.mkv")
+        self.stops_after = stops_after
+        self.calls: list[Any] = []
+
+    def stop(self) -> None:
+        self.calls.append("stop")
+
+    def isPlaying(self) -> bool:  # noqa: N802
+        self.stops_after -= 1
+        return self.stops_after >= 0
+
+    def play(
+        self, item: Any = "", listitem: Any = None, windowed: bool = False, startpos: int = -1
+    ) -> None:
+        self.calls.append(("play", item))
+
+
+@pytest.mark.parametrize(
+    ("stops_after", "abort_at", "waits", "played"),
+    [
+        (2, None, [0.1, 0.1, 0.5], True),  # stopped after two looks, then the decoder pause
+        (1000, None, [0.1] * 50 + [0.5], True),  # does not stop: played after the longest wait
+        (2, 1, [0.1, 0.1], False),  # Kodi shuts down while waiting for the stop
+        (0, 0, [0.5], False),  # Kodi shuts down during the decoder pause
+    ],
+)
+def test_switch_stops_and_waits_before_playing(stops_after, abort_at, waits, played):
+    player = SwitchingPlayer(stops_after)
+    seen: list[float] = []
+
+    def wait(seconds: float) -> bool:
+        seen.append(seconds)
+        return len(seen) - 1 == abort_at
+
+    player.switch_to("/local/a.mkv", "A", wait)
+    assert player.calls[0] == "stop" and seen == waits
+    assert (("play", "/local/a.mkv") in player.calls) == played
+
+
 class RecordingRedirector:
     def __init__(self) -> None:
         self.calls: list[tuple[Any, ...]] = []
