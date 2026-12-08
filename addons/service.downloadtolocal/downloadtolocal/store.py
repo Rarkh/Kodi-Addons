@@ -107,3 +107,15 @@ class Index:
         if entry and entry.state == DONE and os.path.isfile(entry.local):
             return entry
         return None
+
+    def by_local(self, local: str) -> Entry | None:
+        """The finished copy stored at this path of the device (played directly)."""
+        wanted = same_path(local)
+        for entry in self.with_state(DONE):
+            if same_path(entry.local) == wanted:
+                return entry
+        return None
+
+
+def same_path(path: str) -> str:
+    return os.path.normcase(os.path.normpath(path)) if path else ""

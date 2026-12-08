@@ -113,6 +113,26 @@ def test_no_redirection_when_switched_off_or_without_copy(tmp_path):
     assert play.played == []
 
 
+def test_a_local_copy_played_directly_keeps_the_watch_state(tmp_path):
+    play = Play(tmp_path)
+    red = play.redirector
+    red.enabled = False  # also without redirection
+    red.av_started(str(play.local), 600.0, 5000.0)
+    assert play.played == []
+    red.tick(900.0, 5000.0)
+    red.stopped()
+    assert play.state() == (0, 900.0)
+    red.av_started("", 0.0, 0.0)
+    assert red.session is None
+
+
+def test_index_finds_a_copy_by_its_local_path(tmp_path):
+    play = Play(tmp_path)
+    found = play.index.by_local(str(tmp_path / "x" / ".." / "A.mkv"))
+    assert found and found.remote == MOVIE
+    assert play.index.by_local(str(tmp_path / "B.mkv")) is None
+
+
 def test_debug_log_says_why_there_is_no_redirection(tmp_path):
     play = Play(tmp_path)
     red = play.redirector
@@ -548,6 +568,46 @@ def test_context_errors_and_missing_item(ctx, monkeypatch):
     assert sent[-1]["items"][0]["remote"] == "smb://nas/c.mkv"
 
 
+class PlayedItem:
+    def __init__(self, label: str, path: str) -> None:
+        self.label, self.path = label, path
+        self.props: dict[str, str] = {}
+
+    def setProperty(self, key: str, value: str) -> None:  # noqa: N802
+        self.props[key] = value
+
+
+def test_context_plays_the_local_copy(ctx, monkeypatch, tmp_path):
+    _, lib, _ = ctx
+    local = tmp_path / "A.mkv"
+    local.write_bytes(b"x")
+    index = Index(str(tmp_path / "index.json"))
+    index.put(Entry(MOVIE, str(local), "A", "movie", 1, DONE))
+    index.put(Entry("smb://nas/x/b.mkv", str(local), "b", state=DONE))
+    index.save()
+    played: list[PlayedItem] = []
+
+    class RecordingPlayer:
+        def play(self, path: str, item: PlayedItem) -> None:
+            assert path == item.path
+            played.append(item)
+
+    monkeypatch.setattr(context.xbmc, "Player", RecordingPlayer)
+    monkeypatch.setattr(context.xbmcgui, "ListItem", PlayedItem)
+    lib.movies[1]["resume"] = {"position": 600.0, "total": 5000.0}
+    FakeDialog.answers["contextmenu"] = [-1, 0, 1]
+    context.run("play", FakeListItem("movie", 1))  # resume question cancelled
+    assert played == []
+    context.run("play", FakeListItem("movie", 1))
+    assert played[-1].props == {"StartOffset": "600.0"} and played[-1].path == str(local)
+    context.run("play", FakeListItem("movie", 1))
+    assert played[-1].props == {}
+    context.run("play", FakeListItem(path="smb://nas/x/b.mkv"))  # not in the library: no question
+    assert len(played) == 3 and len(shown("contextmenu")) == 3
+    context.run("play", FakeListItem("episode", 10))
+    assert len(played) == 3 and shown("notification")[-1][2] == "#30222 {0}"
+
+
 # ---- menu -------------------------------------------------------------------------------
 
 
@@ -666,15 +726,16 @@ def test_entry_points(monkeypatch):
     monkeypatch.setattr(menu, "run", lambda argv: calls.append("menu"))
     monkeypatch.setattr(context, "run", lambda action: calls.append(action))
     folder = ADDONS / "service.downloadtolocal"
-    names = ["service", "default", "context_download", "context_remove", "context_watch"]
+    actions = ("download", "remove", "watch", "play")
+    names = ["service", "default"] + [f"context_{a}" for a in actions]
     for name in names:
         runpy.run_path(str(folder / f"{name}.py"), run_name="__main__")
         runpy.run_path(str(folder / f"{name}.py"), run_name=name)
-    assert calls == ["service", "menu", "download", "remove", "watch"]
+    assert calls == ["service", "menu", "download", "remove", "watch", "play"]
 
 
 def test_manifest_lists_the_entry_points():
     text = (ADDONS / "service.downloadtolocal" / "addon.xml").read_text(encoding="utf-8")
-    for name in ("service.py", "default.py", "context_download.py", "context_remove.py"):
+    for name in ("service.py", "default.py", "context_download.py", "context_play.py"):
         assert f'library="{name}"' in text
     assert 'name="DownloadToLocal"' in text

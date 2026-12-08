@@ -12,6 +12,10 @@
         <menu id="kodi.core.main">
             <menu>
                 <label>30100</label>
+                <item library="context_play.py">
+                    <label>30104</label>
+                    <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | [!ListItem.IsFolder + [String.StartsWith(ListItem.FileNameAndPath,smb://) | String.StartsWith(ListItem.FileNameAndPath,nfs://)]]</visible>
+                </item>
                 <item library="context_download.py">
                     <label>30101</label>
                     <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | [!ListItem.IsFolder + [String.StartsWith(ListItem.FileNameAndPath,smb://) | String.StartsWith(ListItem.FileNameAndPath,nfs://)]]</visible>

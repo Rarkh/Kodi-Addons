@@ -70,6 +70,10 @@ class Redirector:
         if session and session.started:
             self._save(session, ended=False)  # another file followed without a stop
         self.session = None
+        direct = self.index.by_local(path) if path else None
+        if direct:  # the local copy itself was started: its watch state goes to the library
+            self.session = Session(direct, position, True, position, total)
+            return
         if not self.enabled:
             return
         entry = self.index.local_copy(path)

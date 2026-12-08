@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.rarkh.test" name="Rarkh Repository (Test)" version="1.0.0-rc10" provider-name="Rarkh">
+<addon id="repository.rarkh.test" name="Rarkh Repository (Test)" version="1.0.0-rc11" provider-name="Rarkh">
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
     </requires>
@@ -23,7 +23,7 @@
         </assets>
     </extension>
 </addon>
-<addon id="service.downloadtolocal" name="DownloadToLocal (Test)" version="0.1.0-rc3" provider-name="Rarkh">
+<addon id="service.downloadtolocal" name="DownloadToLocal (Test)" version="0.1.0-rc4" provider-name="Rarkh">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" optional="true"/>
@@ -36,6 +36,10 @@
         <menu id="kodi.core.main">
             <menu>
                 <label>30100</label>
+                <item library="context_play.py">
+                    <label>30104</label>
+                    <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | [!ListItem.IsFolder + [String.StartsWith(ListItem.FileNameAndPath,smb://) | String.StartsWith(ListItem.FileNameAndPath,nfs://)]]</visible>
+                </item>
                 <item library="context_download.py">
                     <label>30101</label>
                     <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | [!ListItem.IsFolder + [String.StartsWith(ListItem.FileNameAndPath,smb://) | String.StartsWith(ListItem.FileNameAndPath,nfs://)]]</visible>
@@ -60,7 +64,7 @@
         <license>MIT</license>
     </extension>
 </addon>
-<addon id="service.watchsync" name="WatchSync (Test)" version="0.3.4-rc10" provider-name="Rarkh">
+<addon id="service.watchsync" name="WatchSync (Test)" version="0.3.4-rc11" provider-name="Rarkh">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>

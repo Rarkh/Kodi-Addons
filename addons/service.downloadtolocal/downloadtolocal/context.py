@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from dataclasses import asdict
 from typing import Any
@@ -11,16 +12,18 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from .client import send
+from .client import profile, send
 from .config import SETTING_FOLDERS, download_root, format_folders, parse_folders
-from .library import Item, Rpc, RpcError, items_for, make_rpc, show_folder
+from .library import Item, Rpc, RpcError, get_playstate, items_for, make_rpc, show_folder
 from .paths import folder_slash, is_remote, is_video
-from .ui import make_tr
+from .player import SEEK_MIN_S
+from .store import Entry, Index
+from .ui import make_ask_resume, make_tr
 
 ADDON = xbmcaddon.Addon()
 HEADING = ADDON.getAddonInfo("name")
 MSG_QUEUED, MSG_NOTHING, MSG_NO_FOLDER, MSG_CONFIRM = 30200, 30201, 30202, 30203
-MSG_REMOVING, MSG_WATCHING, MSG_FETCH = 30204, 30208, 30209
+MSG_REMOVING, MSG_WATCHING, MSG_FETCH, MSG_NO_COPY = 30204, 30208, 30209, 30222
 
 
 def tr(string_id: int, *args: Any) -> str:
@@ -73,7 +76,35 @@ def watch(rpc: Rpc, listitem: Any) -> None:
     notify(tr(MSG_WATCHING, folder))
 
 
-ACTIONS = {"download": download, "remove": remove, "watch": watch}
+def local_copy(items: list[Item]) -> Entry | None:
+    index = Index(os.path.join(profile(), "index.json"))
+    index.load()
+    for item in items:
+        entry = index.local_copy(item.remote)
+        if entry:
+            return entry
+    return None
+
+
+def play(rpc: Rpc, listitem: Any) -> None:
+    """Play the local copy without touching the network (works without the NAS)."""
+    entry = local_copy(selected_items(rpc, listitem))
+    if entry is None:
+        notify(tr(MSG_NO_COPY))
+        return
+    start = get_playstate(rpc, entry.dbtype, entry.dbid)[1] if entry.dbid else 0.0
+    if start >= SEEK_MIN_S:
+        answer = make_ask_resume(tr)(start)
+        if answer is None:
+            return
+        start = start if answer else 0.0
+    item = xbmcgui.ListItem(entry.title, path=entry.local)
+    if start >= SEEK_MIN_S:
+        item.setProperty("StartOffset", str(start))
+    xbmc.Player().play(entry.local, item)
+
+
+ACTIONS = {"download": download, "remove": remove, "watch": watch, "play": play}
 
 
 def run(action: str, listitem: Any = None) -> None:

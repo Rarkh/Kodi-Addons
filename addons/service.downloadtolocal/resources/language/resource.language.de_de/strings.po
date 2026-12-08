@@ -79,6 +79,10 @@ msgctxt "#30103"
 msgid "Download new episodes automatically"
 msgstr "Neue Folgen automatisch herunterladen"
 
+msgctxt "#30104"
+msgid "Play the local copy"
+msgstr "Lokal abspielen"
+
 msgctxt "#30200"
 msgid "{0} file(s) added to the download queue"
 msgstr "{0} Datei(en) in die Download-Warteschlange gestellt"
@@ -166,3 +170,7 @@ msgstr "Das ist die einzige Kopie, die Datei liegt nicht im Netzwerk: {0}"
 msgctxt "#30221"
 msgid "none"
 msgstr "keine"
+
+msgctxt "#30222"
+msgid "There is no local copy of this on this device"
+msgstr "Auf diesem Gerät gibt es davon keine lokale Kopie"

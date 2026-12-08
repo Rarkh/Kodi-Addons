@@ -79,6 +79,10 @@ msgctxt "#30103"
 msgid "Download new episodes automatically"
 msgstr ""
 
+msgctxt "#30104"
+msgid "Play the local copy"
+msgstr ""
+
 msgctxt "#30200"
 msgid "{0} file(s) added to the download queue"
 msgstr ""
@@ -165,4 +169,8 @@ msgstr ""
 
 msgctxt "#30221"
 msgid "none"
+msgstr ""
+
+msgctxt "#30222"
+msgid "There is no local copy of this on this device"
 msgstr ""
