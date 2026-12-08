@@ -283,7 +283,10 @@ class Worker:
         self.add_badge(entry)
         self.env.index.put(entry)
         self.env.index.save()
-        self.env.log(f"Downloaded {entry.title} ({human_size(entry.size)})")
+        self.env.log(
+            f"Downloaded {entry.title} ({human_size(entry.size)}), "
+            f"library: {entry.dbtype or '-'} {entry.dbid}, file: {entry.remote}"
+        )
         self.env.ui.notify(self.env.tr(MSG_DOWNLOADED, entry.title))
 
     def copy_sidecars(self, entry: Entry) -> list[str]:
@@ -357,11 +360,13 @@ class Worker:
     def add_badge(self, entry: Entry) -> None:
         key = ART_KEYS.get(entry.dbtype)
         if not self.config.badge or not key or not entry.dbid:
+            self.env.log(f"No badge for {entry.title}: not a library movie or episode", DEBUG)
             return
         rpc = self.env.rpc
         try:
             current = get_art(rpc, entry.dbtype, entry.dbid).get(key, "")
             if not current or self.is_badge(current):
+                self.env.log(f"No new badge for {entry.title}: {key} is '{current}'", DEBUG)
                 return
             cached = cached_texture(rpc, current)
             data, ext = badge.render(read_all(self.env.vfs, cached or current), self.env.pil)
@@ -371,6 +376,7 @@ class Worker:
                 file.write(data)
             url = self.badge_url + name
             set_art(rpc, entry.dbtype, entry.dbid, {key: url})
+            self.env.log(f"Badge set for {entry.title}: {key} = {url}", DEBUG)
         except (RpcError, BadgeError, OSError) as exc:
             self.env.log(f"No badge for {entry.title}: {exc}", WARNING)
             return

@@ -15,7 +15,8 @@ from typing import Any, Callable
 import xbmc
 
 from .library import Rpc, RpcError, get_playstate, set_playstate
-from .logger import WARNING, Log
+from .logger import DEBUG, WARNING, Log
+from .paths import split
 from .store import Entry, Index
 
 WATCHED_RATIO = 0.9  # Kodi's default for "watched"
@@ -65,9 +66,25 @@ class Redirector:
         if session and session.started:
             self._save(session, ended=False)  # another file followed without a stop
         self.session = None
-        entry = self.index.local_copy(path) if self.enabled else None
+        if not self.enabled:
+            return
+        entry = self.index.local_copy(path)
         if entry:
             self._play(entry, position)
+        else:
+            self._explain(path)
+
+    def _explain(self, path: str) -> None:
+        """Debug: why a started file is not played from a local copy."""
+        name = split(path)[1]
+        alike = [e.remote for e in self.index.all() if split(e.remote)[1] == name]
+        found = self.index.get(path)
+        if found:
+            self.log(f"{path}: {found.state}, local copy {found.local} not usable", DEBUG)
+        elif alike:
+            self.log(f"{path} is not in the index; same name: {', '.join(alike)}", DEBUG)
+        else:
+            self.log(f"No local copy of {path}", DEBUG)
 
     def failed(self) -> None:
         """Playback could not start: maybe the share is not reachable."""

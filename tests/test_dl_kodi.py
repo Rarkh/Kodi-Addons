@@ -113,6 +113,20 @@ def test_no_redirection_when_switched_off_or_without_copy(tmp_path):
     assert play.played == []
 
 
+def test_debug_log_says_why_there_is_no_redirection(tmp_path):
+    play = Play(tmp_path)
+    red = play.redirector
+    red.log.debug = True
+    red.av_started("smb://nas/none.mkv", 0.0, 1.0)
+    red.av_started("smb://user@nas/Filme/A.mkv", 0.0, 1.0)  # the same file, named otherwise
+    play.local.unlink()
+    red.av_started(MOVIE, 0.0, 1.0)
+    texts = [message for message, _ in play.lines]
+    assert "No local copy of smb://nas/none.mkv" in texts[0]
+    assert "same name: " + MOVIE in texts[1]
+    assert "not usable" in texts[2] and play.played == []
+
+
 def test_unreachable_share_plays_the_local_copy(tmp_path):
     play = Play(tmp_path)
     red = play.redirector
