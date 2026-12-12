@@ -31,6 +31,14 @@ Every add-on in this repository has its own version and uses
 ### Changed
 - `tools/build_repo.py`: the MD5 checksum is marked as not security-relevant (Kodi needs MD5).
 
+## [service.resolutiontagger 0.1.0]
+### Added
+- First release. Tags every TV show in the video library with 4K, HD or SD by the real video
+  resolution of its episodes (stream details; cinemascope is judged by its width), so smart
+  playlists can filter by tag. Runs after library scans and clean-ups, at startup and on request;
+  mixed shows by majority, both tags or the highest resolution; foreign tags are kept and only
+  changed shows are written.
+
 ## [service.watchsync 0.3.3]
 ### Fixed
 - A device could not take over the state of files that another device plays from a location it

@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr "General"
+
+msgctxt "#30001"
+msgid "Tag for 4K"
+msgstr "Tag for 4K"
+
+msgctxt "#30002"
+msgid "Tag for HD"
+msgstr "Tag for HD"
+
+msgctxt "#30003"
+msgid "Tag for SD"
+msgstr "Tag for SD"
+
+msgctxt "#30004"
+msgid "Shows with mixed resolutions"
+msgstr "Shows with mixed resolutions"
+
+msgctxt "#30005"
+msgid "Majority of episodes"
+msgstr "Majority of episodes"
+
+msgctxt "#30006"
+msgid "Both tags (every resolution present)"
+msgstr "Both tags (every resolution present)"
+
+msgctxt "#30007"
+msgid "Highest resolution"
+msgstr "Highest resolution"
+
+msgctxt "#30008"
+msgid "Check at startup"
+msgstr "Check at startup"
+
+msgctxt "#30009"
+msgid "Notification after a run"
+msgstr "Notification after a run"
+
+msgctxt "#30010"
+msgid "Debug logging"
+msgstr "Debug logging"
+
+msgctxt "#30011"
+msgid "Check all shows now"
+msgstr "Check all shows now"
+
+msgctxt "#30012"
+msgid "Delay at startup (seconds)"
+msgstr "Delay at startup (seconds)"
+
+msgctxt "#30013"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "#30014"
+msgid "Behaviour"
+msgstr "Behaviour"
+
+msgctxt "#30015"
+msgid "Resolution thresholds"
+msgstr "Resolution thresholds"
+
+msgctxt "#30020"
+msgid "Expert"
+msgstr "Expert"
+
+msgctxt "#30021"
+msgid "4K from width (pixels)"
+msgstr "4K from width (pixels)"
+
+msgctxt "#30022"
+msgid "4K from height (pixels)"
+msgstr "4K from height (pixels)"
+
+msgctxt "#30023"
+msgid "HD from width (pixels)"
+msgstr "HD from width (pixels)"
+
+msgctxt "#30024"
+msgid "HD from height (pixels)"
+msgstr "HD from height (pixels)"
+
+msgctxt "#30025"
+msgid "Previous tag names (internal)"
+msgstr "Previous tag names (internal)"
+
+msgctxt "#30030"
+msgid "{0} shows changed"
+msgstr "{0} shows changed"
+
+msgctxt "#30031"
+msgid "Cannot read the library, see the log"
+msgstr "Cannot read the library, see the log"
+
+msgctxt "#30032"
+msgid "Checking all shows"
+msgstr "Checking all shows"
+
+msgctxt "#30033"
+msgid "{0} shows changed, {1} errors (see the log)"
+msgstr "{0} shows changed, {1} errors (see the log)"

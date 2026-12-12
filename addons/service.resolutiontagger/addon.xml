@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.resolutiontagger" name="ResolutionTagger" version="0.1.0" provider-name="Rarkh">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="de_DE">Versieht Serien mit 4K-, HD- oder SD-Tags nach ihrer Auflösung</summary>
+        <summary lang="en_GB">Tags TV shows with 4K, HD or SD by their resolution</summary>
+        <description lang="de_DE">ResolutionTagger läuft als Hintergrunddienst und versieht jede Serie der Videobibliothek anhand der echten Videoauflösung ihrer Folgen mit einem Tag (4K, HD oder SD). So können Smart Playlists nach Tag filtern, unabhängig von Ordnern und Laufwerken. Geprüft wird nach jedem Bibliotheks-Scan und jeder Bereinigung, beim Start und auf Wunsch. Andere Tags einer Serie bleiben erhalten.</description>
+        <description lang="en_GB">ResolutionTagger runs as a background service and tags every TV show in the video library by the real video resolution of its episodes (4K, HD or SD). Smart playlists can then filter by tag, independent of folders and drives. Shows are checked after every library scan and clean-up, at startup and on request. Other tags of a show are kept.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+    </extension>
+</addon>

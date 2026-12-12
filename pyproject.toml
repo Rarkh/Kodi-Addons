@@ -8,12 +8,23 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.pyright]
 include = ["addons", "tools", "tests"]
-extraPaths = ["addons/plugin.program.artlibcleanup", "addons/service.watchsync", "tools", "tests"]
+extraPaths = [
+    "addons/plugin.program.artlibcleanup",
+    "addons/service.watchsync",
+    "addons/service.resolutiontagger",
+    "tools",
+    "tests",
+]
 pythonVersion = "3.8"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["addons/plugin.program.artlibcleanup", "addons/service.watchsync", "tools"]
+pythonpath = [
+    "addons/plugin.program.artlibcleanup",
+    "addons/service.watchsync",
+    "addons/service.resolutiontagger",
+    "tools",
+]
 
 [tool.coverage.run]
 include = ["addons/**/*.py", "tools/**/*.py"]
