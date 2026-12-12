@@ -153,7 +153,7 @@ Log lines start with `[service.resolutiontagger]`.
 | `runtime`               | the service loop and the monitor; `menu` is the script entry       |
 | `continuing`            | widget: which shows qualify, which episode each offers (pure)      |
 | `routes`                | widget: URLs, parameters, the root folders (pure)                  |
-| `widget`                | widget: JSON-RPC batches, list items, the plugin call (`plugin.py`) |
+| `widget`                | widget: JSON-RPC batches, list items, the plugin call (`default.py`) |
 | `cache`                 | widget: the result file in the profile                             |
 
 Tests: `tests/test_rt_logic.py` (pure logic: cinemascope, mixed shows, missing stream details,

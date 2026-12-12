@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 import xbmc
-from resolutiontagger import menu, runtime, widget
+from resolutiontagger import entry, menu, runtime, widget
 from resolutiontagger.config import load_config
 from resolutiontagger.logger import DEBUG, INFO, WARNING, Log
 from resolutiontagger.logic import ALL, HIGHEST, MAJORITY, Thresholds
@@ -566,17 +566,33 @@ def test_entry_points(monkeypatch):
     monkeypatch.setattr(runtime, "run_service", lambda: calls.append("service"))
     monkeypatch.setattr(menu, "run", lambda argv: calls.append("menu"))
     monkeypatch.setattr(widget, "run", lambda argv: calls.append("widget"))
-    for name in ("service", "default", "plugin"):
+    monkeypatch.setattr(entry, "run", lambda argv: calls.append("entry"))
+    for name in ("service", "default"):
         runpy.run_path(str(FOLDER / f"{name}.py"), run_name="__main__")
         runpy.run_path(str(FOLDER / f"{name}.py"), run_name=name)
-    assert calls == ["service", "menu", "widget"]
+    assert calls == ["service", "entry"]
+
+
+def test_default_py_serves_plugin_and_script(monkeypatch):
+    calls: list[tuple[str, list[str]]] = []
+    monkeypatch.setattr(widget, "run", lambda argv: calls.append(("widget", argv)))
+    monkeypatch.setattr(menu, "run", lambda argv: calls.append(("menu", argv)))
+    plugin_call = ["plugin://service.resolutiontagger/", "1", "?action=root"]
+    entry.run(plugin_call)
+    entry.run(["default.py", "run"])  # RunScript(service.resolutiontagger,run)
+    entry.run([])
+    assert calls == [("widget", plugin_call), ("menu", ["default.py", "run"]), ("menu", [])]
 
 
 def test_manifest_and_settings_fit_together():
     manifest = (FOLDER / "addon.xml").read_text(encoding="utf-8")
     assert 'id="service.resolutiontagger"' in manifest
-    for name in ("service.py", "default.py", "plugin.py"):
+    for name in ("service.py", "default.py"):
         assert f'library="{name}"' in manifest
+    # Kodi lists a video add-on only by its first extension point
+    points = re.findall(r'<extension point="([^"]+)"', manifest)
+    assert points[0] == "xbmc.python.pluginsource"
+    assert set(points) >= {"xbmc.python.script", "xbmc.service", "xbmc.addon.metadata"}
     assert "<provides>video</provides>" in manifest
     settings = (FOLDER / "resources" / "settings.xml").read_text(encoding="utf-8")
     assert "RunScript(service.resolutiontagger,run)" in settings

@@ -3,13 +3,15 @@
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
-    <extension point="xbmc.service" library="service.py"/>
+    <!-- The plugin comes first: Kodi lists an add-on as a video add-on (e.g. in the widget
+         dialog of a skin) only by its first extension point. The service still runs. -->
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
     <extension point="xbmc.python.script" library="default.py">
         <provides>executable</provides>
     </extension>
-    <extension point="xbmc.python.pluginsource" library="plugin.py">
-        <provides>video</provides>
-    </extension>
+    <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="de_DE">Versieht Serien mit 4K-, HD- oder SD-Tags nach ihrer Auflösung</summary>
         <summary lang="en_GB">Tags TV shows with 4K, HD or SD by their resolution</summary>
