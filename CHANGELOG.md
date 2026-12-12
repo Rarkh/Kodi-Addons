@@ -31,6 +31,21 @@ Every add-on in this repository has its own version and uses
 ### Changed
 - `tools/build_repo.py`: the MD5 checksum is marked as not security-relevant (Kodi needs MD5).
 
+## [service.resolutiontagger 0.2.0]
+### Added
+- Video plugin with a "continue watching" widget for TV shows
+  (`plugin://service.resolutiontagger/?action=continue&filter=4k|hd|all&limit=25`), filtered by
+  the resolution tags. Per show one episode: a started episode first, else the next one after the
+  last watched; specials and gaps by setting; real library items (context menu, resume); JSON-RPC
+  batches and a 30 s cache. The root lists the three widgets as folders for the widget dialog of a
+  skin.
+- Setting *Episode thumb as fanart* (on): skins that offer only Poster/FanArt for add-on widgets
+  (Aeon Nox) show episode thumbnails with the widget art FanArt.
+
+### Changed
+- The plugin is the first extension point, so Kodi lists the add-on under video add-ons (Skin
+  Shortcuts asks Kodi only by the main type); the tagging service runs as before.
+
 ## [service.resolutiontagger 0.1.0]
 ### Added
 - First release. Tags every TV show in the video library with 4K, HD or SD by the real video

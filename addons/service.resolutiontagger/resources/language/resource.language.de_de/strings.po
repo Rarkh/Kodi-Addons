@@ -106,3 +106,51 @@ msgstr "Prüfung aller Serien gestartet"
 msgctxt "#30033"
 msgid "{0} Serien geändert, {1} Fehler (siehe Log)"
 msgstr "{0} Serien geändert, {1} Fehler (siehe Log)"
+
+msgctxt "#30040"
+msgid "Weiterschauen 4K"
+msgstr "Weiterschauen 4K"
+
+msgctxt "#30041"
+msgid "Weiterschauen HD/SD"
+msgstr "Weiterschauen HD/SD"
+
+msgctxt "#30042"
+msgid "Weiterschauen alle"
+msgstr "Weiterschauen alle"
+
+msgctxt "#30043"
+msgid "Widget"
+msgstr "Widget"
+
+msgctxt "#30044"
+msgid "Anzahl Einträge (wenn die URL kein limit nennt)"
+msgstr "Anzahl Einträge (wenn die URL kein limit nennt)"
+
+msgctxt "#30045"
+msgid "Specials (Staffel 0) ignorieren"
+msgstr "Specials (Staffel 0) ignorieren"
+
+msgctxt "#30046"
+msgid "Lücken berücksichtigen (übersprungene Folgen anbieten)"
+msgstr "Lücken berücksichtigen (übersprungene Folgen anbieten)"
+
+msgctxt "#30047"
+msgid "Cache-Dauer (Sekunden, 0 = aus)"
+msgstr "Cache-Dauer (Sekunden, 0 = aus)"
+
+msgctxt "#30048"
+msgid "Serien mit Tag 4K, die du angefangen hast"
+msgstr "Serien mit Tag 4K, die du angefangen hast"
+
+msgctxt "#30049"
+msgid "Serien mit Tag HD oder SD, die du angefangen hast"
+msgstr "Serien mit Tag HD oder SD, die du angefangen hast"
+
+msgctxt "#30050"
+msgid "Alle angefangenen Serien"
+msgstr "Alle angefangenen Serien"
+
+msgctxt "#30051"
+msgid "Episodenbild als Fanart (Widget-Art FanArt zeigt Thumbnails)"
+msgstr "Episodenbild als Fanart (Widget-Art FanArt zeigt Thumbnails)"

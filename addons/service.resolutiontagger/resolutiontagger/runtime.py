@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from dataclasses import dataclass
 from typing import Any, Callable
@@ -9,16 +10,20 @@ from typing import Any, Callable
 import xbmc
 import xbmcaddon
 import xbmcgui
+import xbmcvfs
 
+from .cache import CACHE_FILE, Cache
 from .config import SETTING_HISTORY, load_config
 from .logger import WARNING, Log
 from .logic import format_names
 from .tagger import Result, Rpc, Tagger, make_rpc
 
 ADDON_ID = "service.resolutiontagger"
+PROFILE = f"special://profile/addon_data/{ADDON_ID}/"
 STEP_S = 1.0
 SCAN_FINISHED = "VideoLibrary.OnScanFinished"
 CLEAN_FINISHED = "VideoLibrary.OnCleanFinished"
+LIBRARY_UPDATE = "VideoLibrary.OnUpdate"  # e.g. an episode watched: the widget changes
 METHOD_RUN = "Other.RunNow"
 NOTIFY_RUN = f"NotifyAll({ADDON_ID},RunNow)"
 
@@ -35,6 +40,7 @@ class ServiceMonitor(xbmc.Monitor):
         self.settings_changed = False
         self.pending = False
         self.manual = False
+        self.library_changed = False
 
     def request(self, manual: bool) -> None:
         self.pending = True
@@ -44,6 +50,8 @@ class ServiceMonitor(xbmc.Monitor):
         self.settings_changed = True
 
     def onNotification(self, sender: str, method: str, data: str) -> None:  # noqa: N802
+        if method in (SCAN_FINISHED, CLEAN_FINISHED, LIBRARY_UPDATE):
+            self.library_changed = True
         if method in (SCAN_FINISHED, CLEAN_FINISHED):
             self.request(manual=False)
         elif sender == ADDON_ID and method == METHOD_RUN:
@@ -59,6 +67,7 @@ class Env:
     rpc: Rpc
     mono: Callable[[], float]
     notify: Callable[[str], None]
+    clear_cache: Callable[[], None]
 
 
 class Service:
@@ -83,6 +92,8 @@ class Service:
             f"Run finished: {result.shows} shows, {result.changed} changed, "
             f"{result.unknown} without stream details, {result.failed} errors"
         )
+        if result.changed:
+            self.env.clear_cache()  # the widget filters by the tags
         if result.complete:
             # Every show carries the current names now; names used before are no longer needed
             self.env.addon.setSettingString(SETTING_HISTORY, format_names(rules.names.values()))
@@ -103,6 +114,10 @@ class Service:
         if monitor.settings_changed:
             monitor.settings_changed = False
             self.log.debug = load_config(self.env.addon).debug
+            self.env.clear_cache()  # the widget's options may have changed
+        if monitor.library_changed:
+            monitor.library_changed = False
+            self.env.clear_cache()
         if self.startup_at is not None and self.env.mono() >= self.startup_at:
             self.startup_at = None
             monitor.request(manual=False)
@@ -136,5 +151,8 @@ def run_service() -> None:
         rpc=make_rpc(xbmc.executeJSONRPC),
         mono=time.monotonic,
         notify=lambda text: xbmcgui.Dialog().notification(heading, text, sound=False),
+        clear_cache=Cache(
+            os.path.join(xbmcvfs.translatePath(PROFILE), CACHE_FILE), 0, time.time
+        ).clear,
     )
     Service(env, ServiceMonitor()).run()

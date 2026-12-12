@@ -11,10 +11,11 @@ from typing import Any
 
 import pytest
 import xbmc
-from resolutiontagger import menu, runtime
+from resolutiontagger import entry, menu, runtime, widget
 from resolutiontagger.config import load_config
 from resolutiontagger.logger import DEBUG, INFO, WARNING, Log
 from resolutiontagger.logic import ALL, HIGHEST, MAJORITY, Thresholds
+from resolutiontagger.routes import ROOT_FOLDERS
 from resolutiontagger.runtime import Env, Service, ServiceMonitor
 from resolutiontagger.tagger import Result, RpcError, Tagger, make_rpc
 
@@ -79,6 +80,11 @@ class FakeAddon:
             "hd_width": 1200,
             "hd_height": 720,
             "tag_history": "",
+            "widget_limit": 25,
+            "ignore_specials": True,
+            "respect_gaps": False,
+            "cache_seconds": 30,
+            "thumb_as_fanart": False,
         }
         self.values.update(values)
 
@@ -127,6 +133,7 @@ class Rig:
         self.addon = FakeAddon(**settings)
         self.lines: list[tuple[str, int]] = []
         self.notes: list[str] = []
+        self.cleared = 0
         self.clock = 0.0
         self.monitor = monitor or ScriptedMonitor()
         env = Env(
@@ -135,8 +142,12 @@ class Rig:
             rpc=self.library,
             mono=lambda: self.clock,
             notify=self.notes.append,
+            clear_cache=self.clear,
         )
         self.service = Service(env, self.monitor)
+
+    def clear(self) -> None:
+        self.cleared += 1
 
     def sink(self, message: str, level: int) -> None:
         self.lines.append((message, level))
@@ -555,10 +566,23 @@ def test_entry_points(monkeypatch):
     calls: list[Any] = []
     monkeypatch.setattr(runtime, "run_service", lambda: calls.append("service"))
     monkeypatch.setattr(menu, "run", lambda argv: calls.append("menu"))
+    monkeypatch.setattr(widget, "run", lambda argv: calls.append("widget"))
+    monkeypatch.setattr(entry, "run", lambda argv: calls.append("entry"))
     for name in ("service", "default"):
         runpy.run_path(str(FOLDER / f"{name}.py"), run_name="__main__")
         runpy.run_path(str(FOLDER / f"{name}.py"), run_name=name)
-    assert calls == ["service", "menu"]
+    assert calls == ["service", "entry"]
+
+
+def test_default_py_serves_plugin_and_script(monkeypatch):
+    calls: list[tuple[str, list[str]]] = []
+    monkeypatch.setattr(widget, "run", lambda argv: calls.append(("widget", argv)))
+    monkeypatch.setattr(menu, "run", lambda argv: calls.append(("menu", argv)))
+    plugin_call = ["plugin://service.resolutiontagger/", "1", "?action=root"]
+    entry.run(plugin_call)
+    entry.run(["default.py", "run"])  # RunScript(service.resolutiontagger,run)
+    entry.run([])
+    assert calls == [("widget", plugin_call), ("menu", ["default.py", "run"]), ("menu", [])]
 
 
 def test_manifest_and_settings_fit_together():
@@ -566,6 +590,11 @@ def test_manifest_and_settings_fit_together():
     assert 'id="service.resolutiontagger"' in manifest
     for name in ("service.py", "default.py"):
         assert f'library="{name}"' in manifest
+    # Kodi lists a video add-on only by its first extension point
+    points = re.findall(r'<extension point="([^"]+)"', manifest)
+    assert points[0] == "xbmc.python.pluginsource"
+    assert set(points) >= {"xbmc.python.script", "xbmc.service", "xbmc.addon.metadata"}
+    assert "<provides>video</provides>" in manifest
     settings = (FOLDER / "resources" / "settings.xml").read_text(encoding="utf-8")
     assert "RunScript(service.resolutiontagger,run)" in settings
     addon = FakeAddon()
@@ -574,9 +603,43 @@ def test_manifest_and_settings_fit_together():
     labels = {int(x) for x in re.findall(r'label="(\d+)"', settings)}
     used = labels | {runtime.MSG_CHANGED, runtime.MSG_LIBRARY_ERROR, runtime.MSG_FAILED}
     used.add(menu.MSG_STARTED)
+    for _, label, description, icon in ROOT_FOLDERS:
+        used |= {label, description}
+        assert (FOLDER / "resources" / "media" / icon).is_file()
     for lang in ("de_de", "en_gb"):
         po = (
             FOLDER / "resources" / "language" / f"resource.language.{lang}" / "strings.po"
         ).read_text(encoding="utf-8")
         for string_id in used:
             assert f'msgctxt "#{string_id}"' in po, (lang, string_id)
+
+
+# ---- widget cache -------------------------------------------------------------------------
+
+
+def test_service_clears_the_widget_cache_when_the_library_changes():
+    monitor = ScriptedMonitor(steps=4)
+    rig = Rig(monitor, run_at_startup=False)
+    rig.library.add(1, "A", [], [episode(1920, 1080)])
+
+    def watched(m: ScriptedMonitor) -> None:
+        m.onNotification("xbmc", runtime.LIBRARY_UPDATE, "{}")
+
+    def settings(m: ScriptedMonitor) -> None:
+        assert rig.cleared == 1
+        m.onSettingsChanged()
+
+    def scan(m: ScriptedMonitor) -> None:
+        assert rig.cleared == 2
+        m.onNotification("xbmc", runtime.SCAN_FINISHED, "")
+
+    monitor.on_step = [watched, settings, scan]
+    rig.service.run()
+    assert rig.cleared == 4  # the scan itself, then the run that changed tags
+    assert not monitor.pending
+
+
+def test_a_run_without_changes_keeps_the_widget_cache():
+    rig = Rig()
+    rig.service.tag(manual=False)
+    assert rig.cleared == 0
