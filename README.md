@@ -10,6 +10,7 @@ addons/                  source code, one folder per add-on
   plugin.program.artlibcleanup/
   service.watchsync/
   service.downloadtolocal/
+  service.resolutiontagger/
 repo/                    generated and checked in: addons.xml, addons.xml.md5, zips/
 repo-test/               same for the test channel (only on the branch "dev")
 tools/build_repo.py      builds ZIPs, addons.xml and the checksum

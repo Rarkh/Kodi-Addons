@@ -24,6 +24,11 @@ Every add-on in this repository has its own version and uses
 
 ## [Unreleased]
 ### Added
+- `service.resolutiontagger` 0.1.0 (new, not released yet): tags every TV show in the video
+  library with 4K, HD or SD by the real video resolution of its episodes (stream details;
+  cinemascope is judged by its width), so smart playlists can filter by tag. Runs after library
+  scans and clean-ups, at startup and on request; mixed shows by majority, both tags or the
+  highest resolution; foreign tags are kept and only changed shows are written.
 - `service.downloadtolocal` 0.1.0 (new, not released yet): downloads movies, episodes, seasons
   and shows from the NAS to a folder on the device from the context menu (submenu
   *DownloadToLocal*). Playback uses the local copy instead of the network file (also when the NAS

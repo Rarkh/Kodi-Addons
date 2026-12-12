@@ -12,6 +12,7 @@ extraPaths = [
     "addons/plugin.program.artlibcleanup",
     "addons/service.watchsync",
     "addons/service.downloadtolocal",
+    "addons/service.resolutiontagger",
     "tools",
     "tests",
 ]
@@ -23,6 +24,7 @@ pythonpath = [
     "addons/plugin.program.artlibcleanup",
     "addons/service.watchsync",
     "addons/service.downloadtolocal",
+    "addons/service.resolutiontagger",
     "tools",
 ]
 

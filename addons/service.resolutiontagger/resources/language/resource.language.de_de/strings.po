@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+
+msgctxt "#30000"
+msgid "Allgemein"
+msgstr "Allgemein"
+
+msgctxt "#30001"
+msgid "Tag für 4K"
+msgstr "Tag für 4K"
+
+msgctxt "#30002"
+msgid "Tag für HD"
+msgstr "Tag für HD"
+
+msgctxt "#30003"
+msgid "Tag für SD"
+msgstr "Tag für SD"
+
+msgctxt "#30004"
+msgid "Gemischte Serien"
+msgstr "Gemischte Serien"
+
+msgctxt "#30005"
+msgid "Mehrheit der Folgen"
+msgstr "Mehrheit der Folgen"
+
+msgctxt "#30006"
+msgid "Beide Tags (jede vorkommende Auflösung)"
+msgstr "Beide Tags (jede vorkommende Auflösung)"
+
+msgctxt "#30007"
+msgid "Höchste Auflösung"
+msgstr "Höchste Auflösung"
+
+msgctxt "#30008"
+msgid "Beim Start prüfen"
+msgstr "Beim Start prüfen"
+
+msgctxt "#30009"
+msgid "Benachrichtigung nach dem Lauf"
+msgstr "Benachrichtigung nach dem Lauf"
+
+msgctxt "#30010"
+msgid "Debug-Logging"
+msgstr "Debug-Logging"
+
+msgctxt "#30011"
+msgid "Jetzt alle Serien prüfen"
+msgstr "Jetzt alle Serien prüfen"
+
+msgctxt "#30012"
+msgid "Verzögerung beim Start (Sekunden)"
+msgstr "Verzögerung beim Start (Sekunden)"
+
+msgctxt "#30013"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "#30014"
+msgid "Ablauf"
+msgstr "Ablauf"
+
+msgctxt "#30015"
+msgid "Schwellen der Auflösung"
+msgstr "Schwellen der Auflösung"
+
+msgctxt "#30020"
+msgid "Experten"
+msgstr "Experten"
+
+msgctxt "#30021"
+msgid "4K ab Breite (Pixel)"
+msgstr "4K ab Breite (Pixel)"
+
+msgctxt "#30022"
+msgid "4K ab Höhe (Pixel)"
+msgstr "4K ab Höhe (Pixel)"
+
+msgctxt "#30023"
+msgid "HD ab Breite (Pixel)"
+msgstr "HD ab Breite (Pixel)"
+
+msgctxt "#30024"
+msgid "HD ab Höhe (Pixel)"
+msgstr "HD ab Höhe (Pixel)"
+
+msgctxt "#30025"
+msgid "Bisherige Tag-Namen (intern)"
+msgstr "Bisherige Tag-Namen (intern)"
+
+msgctxt "#30030"
+msgid "{0} Serien geändert"
+msgstr "{0} Serien geändert"
+
+msgctxt "#30031"
+msgid "Bibliothek nicht lesbar, siehe Log"
+msgstr "Bibliothek nicht lesbar, siehe Log"
+
+msgctxt "#30032"
+msgid "Prüfung aller Serien gestartet"
+msgstr "Prüfung aller Serien gestartet"
+
+msgctxt "#30033"
+msgid "{0} Serien geändert, {1} Fehler (siehe Log)"
+msgstr "{0} Serien geändert, {1} Fehler (siehe Log)"
