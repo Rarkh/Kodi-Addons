@@ -150,3 +150,7 @@ msgstr "Serien mit Tag HD oder SD, die du angefangen hast"
 msgctxt "#30050"
 msgid "Alle angefangenen Serien"
 msgstr "Alle angefangenen Serien"
+
+msgctxt "#30051"
+msgid "Episodenbild als Fanart (Widget-Art FanArt zeigt Thumbnails)"
+msgstr "Episodenbild als Fanart (Widget-Art FanArt zeigt Thumbnails)"

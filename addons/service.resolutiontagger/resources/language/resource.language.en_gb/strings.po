@@ -150,3 +150,7 @@ msgstr "TV shows tagged HD or SD you have started"
 msgctxt "#30050"
 msgid "All TV shows you have started"
 msgstr "All TV shows you have started"
+
+msgctxt "#30051"
+msgid "Episode thumb as fanart (widget art FanArt shows thumbnails)"
+msgstr "Episode thumb as fanart (widget art FanArt shows thumbnails)"

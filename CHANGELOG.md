@@ -30,7 +30,9 @@ Every add-on in this repository has its own version and uses
   one after the last watched; specials and gaps by setting; real library items (context menu,
   resume); JSON-RPC batches and a 30 s cache. The root lists the three widgets as folders for the
   widget dialog of a skin. The plugin is the first extension point, so Kodi lists the
-  add-on under video add-ons (Skin Shortcuts asks Kodi only by the main type).
+  add-on under video add-ons (Skin Shortcuts asks Kodi only by the main type). Setting *Episode
+  thumb as fanart* (on): skins that offer only Poster/FanArt for add-on widgets (Aeon Nox) show
+  episode thumbnails with the widget art FanArt.
 - `service.resolutiontagger` 0.1.0 (new, not released yet): tags every TV show in the video
   library with 4K, HD or SD by the real video resolution of its episodes (stream details;
   cinemascope is judged by its width), so smart playlists can filter by tag. Runs after library

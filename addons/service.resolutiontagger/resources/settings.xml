@@ -99,6 +99,11 @@
                     <default>false</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="thumb_as_fanart" type="boolean" label="30051">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="cache_seconds" type="integer" label="30047">
                     <level>2</level>
                     <default>30</default>

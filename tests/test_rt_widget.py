@@ -527,3 +527,21 @@ def test_started_show_with_only_gaps_left_is_skipped():
     assert lib.episode_requests == [1]
     entries, _ = collect(lib, Choice(respect_gaps=True))
     assert titles(entries) == [("Show 1", 1, 2)]
+
+
+def test_episode_thumb_as_fanart(fake_gui):
+    episode = {"file": "x.mkv", "art": {"thumb": "t.jpg"}}
+    show = {"art": {"fanart": "f.jpg", "poster": "p.jpg"}}
+    _, item, _ = widget.make_item(Entry(show, episode), thumb_as_fanart=True)
+    assert item.art["fanart"] == "t.jpg"
+    assert item.art["tvshow.fanart"] == "f.jpg"
+    assert item.art["thumb"] == "t.jpg"
+    _, item, _ = widget.make_item(Entry(show, {"file": "x.mkv"}), thumb_as_fanart=True)
+    assert item.art["fanart"] == "f.jpg"  # no episode thumb: the show's fanart stays
+
+
+def test_continue_route_uses_the_fanart_setting(directory, tmp_path):
+    lib = library_with_three_shows()
+    lib.episodes[2][1]["art"] = {"thumb": "ep.jpg"}
+    call([BASE, "5", "?action=continue&filter=hd&limit=1"], lib, tmp_path, thumb_as_fanart=True)
+    assert directory.items[0][1].art["fanart"] == "ep.jpg"

@@ -33,6 +33,7 @@ class Config:
     ignore_specials: bool = True
     respect_gaps: bool = False
     cache_seconds: int = 30
+    thumb_as_fanart: bool = True
 
 
 def _positive(addon: Any, key: str, fallback: int) -> int:
@@ -68,4 +69,5 @@ def load_config(addon: Any) -> Config:
         ignore_specials=addon.getSettingBool("ignore_specials"),
         respect_gaps=addon.getSettingBool("respect_gaps"),
         cache_seconds=max(0, addon.getSettingInt("cache_seconds")),
+        thumb_as_fanart=addon.getSettingBool("thumb_as_fanart"),
     )

@@ -114,6 +114,11 @@ first, until the limit is reached. The result is kept for 30 s (setting) in a fi
 profile; the service clears it as soon as the library changes (an episode watched, a scan, new
 tags). An empty result is an empty list, never an error.
 
+**Thumbnails in Aeon Nox:** the skin offers the widget art *Thumb* only for library and playlist
+widgets, not for add-on widgets. With *Episode thumb as fanart* (on by default) the plugin puts the
+episode thumb into `fanart` (the show's fanart stays in `tvshow.fanart`), so choose the widget art
+**FanArt** to see episode thumbnails. Switch the setting off to get the show's fanart there again.
+
 ### Add it as a widget (Aeon Nox and other skins with Skin Shortcuts)
 
 1. *Settings → Skin → Customise main menu*, pick a menu entry, *Choose widget*.
@@ -138,6 +143,7 @@ tags). An empty result is an empty list, never an error.
 | Widget: number of entries     | 25       | when the URL has no `limit`                                |
 | Widget: ignore specials       | on       | season 0 does not count                                    |
 | Widget: respect gaps          | off      | on: offer a skipped episode when nothing follows the last watched one |
+| Widget: episode thumb as fanart | on     | widget art "FanArt" shows the episode thumb (see above)    |
 | Widget: cache duration        | 30 s     | (advanced level) 0 switches the cache off                  |
 | Thresholds (expert level)     | 3200/2000/1200/720 | 4K from width/height, HD from width/height       |
 

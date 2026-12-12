@@ -160,8 +160,13 @@ def _strings(value: Any) -> list[str]:
     return [v for v in value if isinstance(v, str)] if isinstance(value, list) else []
 
 
-def artwork(show: Mapping[str, Any], episode: Mapping[str, Any]) -> dict[str, str]:
-    """Episode thumb, the show's poster/fanart/clearlogo..., and the same as tvshow.*"""
+def artwork(
+    show: Mapping[str, Any], episode: Mapping[str, Any], thumb_as_fanart: bool = False
+) -> dict[str, str]:
+    """Episode thumb, the show's poster/fanart/clearlogo..., and the same as tvshow.*
+
+    thumb_as_fanart puts the episode thumb into "fanart" (the show's stays in tvshow.fanart):
+    skins like Aeon Nox offer only Poster/FanArt for add-on widgets, not Thumb."""
     show_art, episode_art = _dict(show.get("art")), _dict(episode.get("art"))
     art = {k: v for k, v in episode_art.items() if k.startswith(("tvshow.", "season."))}
     for key in SHOW_ART:
@@ -169,6 +174,8 @@ def artwork(show: Mapping[str, Any], episode: Mapping[str, Any]) -> dict[str, st
         if value:
             art[key] = art[f"tvshow.{key}"] = value
     art["thumb"] = episode_art.get("thumb") or show_art.get("landscape") or show_art.get("fanart")
+    if thumb_as_fanart and episode_art.get("thumb"):
+        art["fanart"] = episode_art["thumb"]
     return {k: v for k, v in art.items() if isinstance(v, str) and v}
 
 
@@ -225,7 +232,7 @@ def _streams(tag: Any, details: Mapping[str, Any]) -> None:
         )
 
 
-def make_item(entry: Entry) -> Item:
+def make_item(entry: Entry, thumb_as_fanart: bool = False) -> Item:
     show, episode = entry.show, entry.episode
     path = episode.get("file") or ""
     season, number = _int(episode.get("season")), _int(episode.get("episode"))
@@ -234,7 +241,7 @@ def make_item(entry: Entry) -> Item:
     tag = item.getVideoInfoTag()
     _describe(tag, show, episode)
     _streams(tag, _dict(episode.get("streamdetails")))
-    item.setArt(artwork(show, episode))
+    item.setArt(artwork(show, episode, thumb_as_fanart))
     # A plain file path (not a plugin URL), so Kodi plays it like a library item and resumes
     return path, item, False
 
@@ -250,7 +257,7 @@ def continue_items(
     else:
         entries = collect(batch, choice, names, log)
         cache.put(key, [{"show": e.show, "episode": e.episode} for e in entries])
-    return [make_item(e) for e in entries if e.episode.get("file")]
+    return [make_item(e, config.thumb_as_fanart) for e in entries if e.episode.get("file")]
 
 
 def root_items(base: str, limit: int, addon_path: str, tr: Callable[[int], str]) -> list[Item]:

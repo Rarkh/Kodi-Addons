@@ -84,6 +84,7 @@ class FakeAddon:
             "ignore_specials": True,
             "respect_gaps": False,
             "cache_seconds": 30,
+            "thumb_as_fanart": False,
         }
         self.values.update(values)
 
