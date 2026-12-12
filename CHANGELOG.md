@@ -24,6 +24,12 @@ Every add-on in this repository has its own version and uses
 
 ## [Unreleased]
 ### Added
+- `service.resolutiontagger` 0.2.0 (not released yet): video plugin with a "continue watching"
+  widget for TV shows (`plugin://service.resolutiontagger/?action=continue&filter=4k|hd|all`),
+  filtered by the resolution tags. Per show one episode: a started episode first, else the next
+  one after the last watched; specials and gaps by setting; real library items (context menu,
+  resume); JSON-RPC batches and a 30 s cache. The root lists the three widgets as folders for the
+  widget dialog of a skin.
 - `service.resolutiontagger` 0.1.0 (new, not released yet): tags every TV show in the video
   library with 4K, HD or SD by the real video resolution of its episodes (stream details;
   cinemascope is judged by its width), so smart playlists can filter by tag. Runs after library

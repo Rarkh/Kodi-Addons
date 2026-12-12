@@ -106,3 +106,47 @@ msgstr "Checking all shows"
 msgctxt "#30033"
 msgid "{0} shows changed, {1} errors (see the log)"
 msgstr "{0} shows changed, {1} errors (see the log)"
+
+msgctxt "#30040"
+msgid "Continue watching 4K"
+msgstr "Continue watching 4K"
+
+msgctxt "#30041"
+msgid "Continue watching HD/SD"
+msgstr "Continue watching HD/SD"
+
+msgctxt "#30042"
+msgid "Continue watching all"
+msgstr "Continue watching all"
+
+msgctxt "#30043"
+msgid "Widget"
+msgstr "Widget"
+
+msgctxt "#30044"
+msgid "Number of entries (if the URL has no limit)"
+msgstr "Number of entries (if the URL has no limit)"
+
+msgctxt "#30045"
+msgid "Ignore specials (season 0)"
+msgstr "Ignore specials (season 0)"
+
+msgctxt "#30046"
+msgid "Respect gaps (offer skipped episodes)"
+msgstr "Respect gaps (offer skipped episodes)"
+
+msgctxt "#30047"
+msgid "Cache duration (seconds, 0 = off)"
+msgstr "Cache duration (seconds, 0 = off)"
+
+msgctxt "#30048"
+msgid "TV shows tagged 4K you have started"
+msgstr "TV shows tagged 4K you have started"
+
+msgctxt "#30049"
+msgid "TV shows tagged HD or SD you have started"
+msgstr "TV shows tagged HD or SD you have started"
+
+msgctxt "#30050"
+msgid "All TV shows you have started"
+msgstr "All TV shows you have started"

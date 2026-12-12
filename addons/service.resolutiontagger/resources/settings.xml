@@ -75,6 +75,44 @@
                 </setting>
             </group>
         </category>
+        <category id="widget" label="30043">
+            <group id="1">
+                <setting id="widget_limit" type="integer" label="30044">
+                    <level>0</level>
+                    <default>25</default>
+                    <constraints>
+                        <minimum>5</minimum>
+                        <step>5</step>
+                        <maximum>200</maximum>
+                    </constraints>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="ignore_specials" type="boolean" label="30045">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="respect_gaps" type="boolean" label="30046">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="cache_seconds" type="integer" label="30047">
+                    <level>2</level>
+                    <default>30</default>
+                    <constraints>
+                        <minimum>0</minimum>
+                        <step>10</step>
+                        <maximum>600</maximum>
+                    </constraints>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+            </group>
+        </category>
         <category id="advanced" label="30020">
             <group id="1" label="30015">
                 <setting id="uhd_width" type="integer" label="30021">

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Any, Callable, Dict
+from typing import Any, Callable, Dict, List, Tuple, Union
 
 from .logger import DEBUG, INFO, WARNING, Log
 from .logic import Rules, decide
@@ -17,6 +17,29 @@ class RpcError(Exception):
     pass
 
 
+Call = Tuple[str, Dict[str, Any]]
+Batch = Callable[[List[Call]], List[Union[Dict[str, Any], RpcError]]]
+
+
+def _decode(text: Any) -> Any:
+    try:
+        return json.loads(text)
+    except (TypeError, ValueError):
+        return None
+
+
+def _result(method: str, response: Any) -> dict[str, Any]:
+    """The result of one JSON-RPC answer; RpcError for errors and broken answers."""
+    if not isinstance(response, dict):
+        raise RpcError(f"{method}: invalid response")
+    if "error" in response:
+        error = response["error"]
+        message = error.get("message", error) if isinstance(error, dict) else error
+        raise RpcError(f"{method}: {message}")
+    result = response.get("result")
+    return result if isinstance(result, dict) else {}
+
+
 def make_rpc(execute: Callable[[str], str]) -> Rpc:
     """Wrap xbmc.executeJSONRPC as rpc(method, params) -> result."""
     counter = {"id": 0}
@@ -24,20 +47,42 @@ def make_rpc(execute: Callable[[str], str]) -> Rpc:
     def rpc(method: str, params: dict[str, Any]) -> dict[str, Any]:
         counter["id"] += 1
         request = {"jsonrpc": "2.0", "id": counter["id"], "method": method, "params": params}
-        try:
-            response = json.loads(execute(json.dumps(request)))
-        except (TypeError, ValueError) as exc:
-            raise RpcError(f"{method}: invalid response") from exc
-        if not isinstance(response, dict):
-            raise RpcError(f"{method}: invalid response")
-        if "error" in response:
-            error = response["error"]
-            message = error.get("message", error) if isinstance(error, dict) else error
-            raise RpcError(f"{method}: {message}")
-        result = response.get("result")
-        return result if isinstance(result, dict) else {}
+        return _result(method, _decode(execute(json.dumps(request))))
 
     return rpc
+
+
+def make_batch(execute: Callable[[str], str]) -> Batch:
+    """Several requests in one JSON-RPC call (a JSON array). Each answer is a result or an
+    RpcError. If Kodi does not answer with an array, the calls are sent one by one."""
+    single = make_rpc(execute)
+
+    def one(method: str, params: dict[str, Any]) -> dict[str, Any] | RpcError:
+        try:
+            return single(method, params)
+        except RpcError as exc:
+            return exc
+
+    def batch(calls: list[Call]) -> list[dict[str, Any] | RpcError]:
+        if not calls:
+            return []
+        request = [
+            {"jsonrpc": "2.0", "id": index, "method": method, "params": params}
+            for index, (method, params) in enumerate(calls)
+        ]
+        response = _decode(execute(json.dumps(request)))
+        if not isinstance(response, list):
+            return [one(method, params) for method, params in calls]
+        by_id = {r.get("id"): r for r in response if isinstance(r, dict)}
+        answers: list[dict[str, Any] | RpcError] = []
+        for index, (method, _) in enumerate(calls):
+            try:
+                answers.append(_result(method, by_id.get(index)))
+            except RpcError as exc:
+                answers.append(exc)
+        return answers
+
+    return batch
 
 
 @dataclass
